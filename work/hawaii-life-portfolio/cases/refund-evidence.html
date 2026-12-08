@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A central workbook joins deposit and departure evidence, keeps unresolved decisions visible, and previews notification readiness against the exact posted receipt.">
+<meta name="theme-color" content="#f8f8f2">
+<title>Refund evidence and a reviewer’s queue | Christian Joudon</title>
+<link rel="stylesheet" href="../assets/portfolio.css">
+<link rel="stylesheet" href="../assets/exhibits.css">
+
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap">
+  <a class="identity" href="../../../index.html"><span class="identity-mark" aria-hidden="true">CJ</span><span>Christian Joudon</span></a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="../index.html#case-studies">Case studies</a><a href="../index.html#groups">Project groups</a><a href="../projects.html">Project index</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap"><a class="case-back" href="../index.html#case-studies">All case studies</a>
+<section class="case-hero" aria-labelledby="case-title"><div><p class="eyebrow">Financial operations design</p>
+<h1 class="display" id="case-title">Refund evidence and a reviewer’s queue</h1><p>A central workbook joins deposit and departure evidence, keeps unresolved decisions visible, and previews notification readiness against the exact posted receipt.</p></div><div class="visual visual-refund-evidence"><div class="visual-board"><p class="visual-label">Synthetic exception</p><div class="visual-content"><p><span>Refund</span><strong>POSTED</strong></p><p><span>Exact receipt</span><strong>DUPLICATE</strong></p><p><span>Guest notice</span><strong>HELD</strong></p></div></div></div></section></div>
+<section class="case-stats" aria-label="Case study evidence"><dl class="wrap" style="--proof-count: 2"><div><dt>Evidence inputs</dt><dd>2 report types<p>Deposit and departure reports have separate jobs and share an agreed reporting window.</p></dd></div><div><dt>Last verified checkpoint</dt><dd>Nov 30, 2026<p>Report import, exact receipt lookup, and dated notification preview were verified through the no-send path.</p></dd></div></dl></section>
+<div class="case-layout wrap"><aside class="case-toc" aria-label="Case study contents">
+  <p class="eyebrow">On this page</p><nav aria-label="Case study navigation"><a href="#problem">The problem</a><a href="#decisions">Design decisions</a><a href="#example">Worked example</a><a href="#result">What was verified</a></nav>
+  <p class="eyebrow">Tools &amp; methods</p><ul><li>Google Sheets</li>
+<li>Apps Script</li>
+<li>Drive PDF matching</li>
+<li>Auditable approval</li>
+<li>Case-keyed state</li></ul>
+</aside><article class="case-body">
+  <section id="problem" aria-labelledby="problem-title"><h2 id="problem-title">The problem</h2><p>The refund workflow brings deposit due dates, booking records, holds, card receipts, and guest correspondence into one review. A split stay can change eligibility. An open charge can stop a refund. Two files with the same name can make an apparently ready notification unsafe to send. The team needed to see what had actually been completed and what a reviewer still needed to decide.</p></section>
+  <section id="decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">Design decisions</h2><ol class="case-decisions"><li><h3>Reconcile sources before staging a case</h3><p>Align the two report windows and preserve the separate daily email window. Key case records and operator choices to the exact reservation so reordering the working view cannot move a decision to another guest. Read current notes and booking segments before preparing the eligible deposit refund.</p></li>
+<li><h3>Give a hold a concrete next action</h3><p>Keep the hold and its reason as durable case data. Put the note-backed issue, decision needed, and place for the reviewer’s response in the Daily Lookbook. Update an existing entry as evidence changes so the same case remains easy to track.</p></li>
+<li><h3>Decouple readiness from delivery</h3><p>Require a confirmed posted refund and one exact receipt PDF before previewing the notice. Keep the final financial click and email control with the authorized operator. Preserve the duplicate prevention and uncertain-attempt record.</p></li></ol></section>
+  <section id="example" aria-labelledby="example-title"><h2 id="example-title">Worked example</h2><figure class="exhibit-card exhibit-refund" aria-labelledby="exhibit-refund-title">
+    <figcaption class="exhibit-caption">
+      <span class="exhibit-label">Synthetic workflow example</span>
+      <h3 id="exhibit-refund-title">Refund evidence and exception handling</h3>
+      <p>A posted refund, its supporting receipt, and the notice queue each have a separate status.</p>
+    </figcaption>
+    <div class="exhibit-surface exhibit-refund-surface">
+      <div class="exhibit-refund-heading">
+        <div>
+          <span class="exhibit-label">Sample reference F-104</span>
+          <h4>Receipt review</h4>
+        </div>
+        <span class="exhibit-hold">Held for review</span>
+      </div>
+      <ol class="exhibit-steps exhibit-refund-steps" aria-label="Evidence chain">
+        <li>
+          <span class="exhibit-label">Transaction</span>
+          <strong>Refund recorded</strong>
+          <small>Case and transaction references agree.</small>
+        </li>
+        <li class="exhibit-refund-active">
+          <span class="exhibit-label">Evidence</span>
+          <strong>Two candidate receipts</strong>
+          <small>The match needs a staff decision.</small>
+        </li>
+        <li>
+          <span class="exhibit-label">Communication</span>
+          <strong>Notice held</strong>
+          <small>The queue retains the case and the reason.</small>
+        </li>
+      </ol>
+      <div class="exhibit-refund-resolution">
+        <span class="exhibit-label">Release condition</span>
+        <p>Confirm one receipt against the posted transaction before releasing the notice.</p>
+      </div>
+    </div>
+  </figure></section>
+  <section id="result" aria-labelledby="result-title"><h2 id="result-title">What was verified</h2><p>The updated workbook shipped with the Daily Lookbook and Refund Holds views. The evidence covers the import, eligibility checks, and preview. The preview itself records readiness without claiming payment or email delivery.</p></section>
+  <section aria-labelledby="evidence-title"><h2 id="evidence-title">Evidence behind the case</h2><ul class="case-evidence"><li>November 30 workbook and formula export</li>
+<li>Daily Lookbook design and saved assignment project, November 25, 2026</li>
+<li>Refund import and notification preview verification</li></ul></section>
+</article></div>
+<section class="case-next" aria-labelledby="case-next-title"><div class="wrap"><div><p class="eyebrow">Next case study</p><h2 id="case-next-title">An invoice trail that starts with the source</h2></div>
+<a class="primary" href="invoice-and-naming.html">Read next case</a></div></section>
+</main>
+<footer class="footer"><div class="wrap"><h2>Christian Joudon</h2>
+  <p>Vacation-rental operations, workflow automation, and technical writing.</p>
+  <a class="plain-link" href="#top">Back to top</a>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace code and formula sample · Christian Joudon</title><meta name="description" content="Illustrative JavaScript, formula and synthetic data for a reconciliation workflow."><meta name="theme-color" content="#f5f5ef">
+<link rel="icon" href="../../../favicon.ico"><link rel="stylesheet" href="../assets/hub.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header class="page-bar"><div class="wrap top"><a class="identity" href="../../../index.html">Christian Joudon</a><nav aria-label="Portfolio"><a href="../index.html#groups">Project groups</a><a href="../projects.html">Project index</a><a href="../index.html#case-studies">Case studies</a></nav></div></header>
+<main id="content" class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Hawaiʻi Life portfolio</a> <span aria-hidden="true">/</span> Workspace sample</nav><section class="section-hero theme-jade"><p class="eyebrow">Code &amp; spreadsheet sample</p><h1>One record, one matching result</h1>
+<p>A small fictional reference shows the separation between spreadsheet display and an isolated validation rule.</p><div class="actions"><a class="button line" href="sample-reconciliation.js" download>Download sample JavaScript</a><a class="button line" href="sample-evidence.csv" download>Download fictional data</a></div></section>
+<div class="two-up sample-code"><article class="case-card"><h2>Spreadsheet formula</h2><p>For the four populated sample rows, columns A, B and C contain the reference, expected amount and observed amount. D displays the result.</p><pre><code>=IF(COUNTIF($A$2:$A$5,A2)&lt;&gt;1,&quot;Review ID&quot;,IF(B2=C2,&quot;Matched&quot;,&quot;Review amount&quot;))</code></pre></article>
+<article class="case-card"><h2>Expected outcomes</h2><p>Two references match. The repeated reference remains in review, even when the amounts on one row agree.</p>
+<table><thead><tr><th scope="col">Sample reference</th><th scope="col">Expected outcome</th></tr></thead><tbody><tr><td>EX-1047</td><td>Matched</td></tr><tr><td>EX-1052</td><td>Review ID</td></tr><tr><td>EX-1076</td><td>Matched</td></tr></tbody></table></article></div>
+<section class="section"> <h2>Standalone validation code</h2><p>The example runs on an array of records and also checks for blank references and invalid amounts. Its inputs and result can be tested apart from the spreadsheet.</p><pre><code>/**
+ * Illustrative reconciliation for fictional records. Amounts are integer cents.
+ * A repeated reference needs review even if the amounts agree.
+ */
+function summarizeEvidence(rows) {
+  const occurrences = new Map();
+  for (const { reference } of rows) {
+    occurrences.set(reference, (occurrences.get(reference) ?? 0) + 1);
+  }
+
+  return rows.map(({ reference, expectedCents, observedCents }) =&gt; {
+    if (!reference || occurrences.get(reference) !== 1) {
+      return { reference, status: &#x27;Review ID&#x27; };
+    }
+
+    const validAmounts = Number.isSafeInteger(expectedCents) &amp;&amp; Number.isSafeInteger(observedCents);
+    const status = validAmounts &amp;&amp; expectedCents === observedCents ? &#x27;Matched&#x27; : &#x27;Review amount&#x27;;
+    return { reference, status };
+  });
+}</code></pre></section></main>
+<footer class="wrap footer"><div><strong>Christian Joudon</strong><p>Workflow automation &amp; technical writing</p></div><p>Portfolio examples use fictional records. Original operations materials are maintained internally.</p><a href="../../../index.html#operations">Main portfolio</a></footer>
+</body></html>

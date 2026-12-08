@@ -1,0 +1,5 @@
+Reference,Expected cents,Observed cents
+EX-1047,12500,12500
+EX-1052,8000,8000
+EX-1052,8000,8100
+EX-1076,5100,5100

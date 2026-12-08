@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The owner upload portal, insurance register, and reminder workflow share verification rules while tracking distinct stages of coverage and communication.">
+<meta name="theme-color" content="#f8f8f2">
+<title>A certificate intake system that protects current coverage | Christian Joudon</title>
+<link rel="stylesheet" href="../assets/portfolio.css">
+<link rel="stylesheet" href="../assets/exhibits.css">
+
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap">
+  <a class="identity" href="../../../index.html"><span class="identity-mark" aria-hidden="true">CJ</span><span>Christian Joudon</span></a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="../index.html#case-studies">Case studies</a><a href="../index.html#groups">Project groups</a><a href="../projects.html">Project index</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap"><a class="case-back" href="../index.html#case-studies">All case studies</a>
+<section class="case-hero" aria-labelledby="case-title"><div><p class="eyebrow">Document intake and operations</p>
+<h1 class="display" id="case-title">A certificate intake system that protects current coverage</h1><p>The owner upload portal, insurance register, and reminder workflow share verification rules while tracking distinct stages of coverage and communication.</p></div><div class="visual visual-insurance-operations"><div class="visual-board"><p class="visual-label">Coverage review sketch</p><div class="visual-grid"><div class="visual-chip"><b>Import</b><span>pair current reports</span></div><div class="visual-chip"><b>Review</b><span>verify the certificate</span></div><div class="visual-chip"><b>Confirm</b><span>record the disposition</span></div></div><div class="visual-content"><p><span>New certificate</span><strong>CHECKED</strong></p><p><span>Existing later date</span><strong>KEPT</strong></p></div></div></div></section></div>
+<section class="case-stats" aria-label="Case study evidence"><dl class="wrap" style="--proof-count: 2"><div><dt>Required inputs</dt><dd>2 coordinated reports<p>The unit and owner reports are validated as one coherent pair.</p></dd></div><div><dt>Automatic retry policy</dt><dd>1 confirmed-unsent retry<p>Uncertain and successful attempts retain their existing recorded state.</p></dd></div></dl></section>
+<div class="case-layout wrap"><aside class="case-toc" aria-label="Case study contents">
+  <p class="eyebrow">On this page</p><nav aria-label="Case study navigation"><a href="#problem">The problem</a><a href="#decisions">Design decisions</a><a href="#result">What was verified</a></nav>
+  <p class="eyebrow">Tools &amp; methods</p><ul><li>Google Sheets</li>
+<li>Apps Script web app</li>
+<li>Drive metadata</li>
+<li>Paired imports</li>
+<li>Scheduled delivery</li>
+<li>Exception handling</li></ul>
+</aside><article class="case-body">
+  <section id="problem" aria-labelledby="problem-title"><h2 id="problem-title">The problem</h2><p>A property can receive a new certificate, an older copy, or a cancellation notice through different routes. Two units can share a building address while having independent policies. Owner reminders also depend on combining the correct roster with the correct owner data, then honoring exclusions and delivery history.</p></section>
+  <section id="decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">Design decisions</h2><ol class="case-decisions"><li><h3>Validate the file and its exact unit</h3><p>Confirm the current property identity and validate the certificate before storing it. Reconcile expiry only when evidence is trusted and strictly newer. Use an explicit shared-policy relationship to extend an update to another unit. Preserve the calculated coverage fields and record a receipt for repeat processing.</p></li>
+<li><h3>Import the paired reports together</h3><p>Check the two inputs for correct headers, identity, coherent source runs, and unexpected roster changes. Keep the import preview visible so ambiguous ownership or an unexplained drop can be reviewed before the register changes.</p></li>
+<li><h3>Make sending a separate decision</h3><p>Allow a coherent previously imported report pair to support reminder readiness. The designated operator starts the first round. Subsequent rounds use the last calendar day of each month. Preserve exclusions and offer one retry only for confirmed-unsent messages.</p></li></ol></section>
+
+  <section id="result" aria-labelledby="result-title"><h2 id="result-title">What was verified</h2><p>The archive includes verified register, certificate portal, and sync work, plus November 24 saved outreach updates. The November readiness check supported the existing matching pair. The first outreach round still required the designated sender&#x27;s activation at that checkpoint.</p></section>
+  <section aria-labelledby="evidence-title"><h2 id="evidence-title">Evidence behind the case</h2><ul class="case-evidence"><li>Insurance register, certificate portal, and sync acceptance cases</li>
+<li>Owner insurance reminder walkthrough, November 24, 2026</li>
+<li>Saved outreach engine and setup readbacks</li></ul></section>
+</article></div>
+<section class="case-next" aria-labelledby="case-next-title"><div class="wrap"><div><p class="eyebrow">Next case study</p><h2 id="case-next-title">Refund evidence and a reviewer’s queue</h2></div>
+<a class="primary" href="refund-evidence.html">Read next case</a></div></section>
+</main>
+<footer class="footer"><div class="wrap"><h2>Christian Joudon</h2>
+  <p>Vacation-rental operations, workflow automation, and technical writing.</p>
+  <a class="plain-link" href="#top">Back to top</a>
+</div></footer>
+</body>
+</html>

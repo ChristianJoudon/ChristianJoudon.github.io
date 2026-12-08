@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An indexed rebuild library connects workbook structures, recovered formulas, code, manifests, and synthetic acceptance cases so a later operator can restore one workflow at a time.">
+<meta name="theme-color" content="#f8f8f2">
+<title>Preserving the logic behind Google Workspace workflows | Christian Joudon</title>
+<link rel="stylesheet" href="../assets/portfolio.css">
+<link rel="stylesheet" href="../assets/exhibits.css">
+
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap">
+  <a class="identity" href="../../../index.html"><span class="identity-mark" aria-hidden="true">CJ</span><span>Christian Joudon</span></a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="../index.html#case-studies">Case studies</a><a href="../index.html#groups">Project groups</a><a href="../projects.html">Project index</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap"><a class="case-back" href="../index.html#case-studies">All case studies</a>
+<section class="case-hero" aria-labelledby="case-title"><div><p class="eyebrow">Systems documentation and migration</p>
+<h1 class="display" id="case-title">Preserving the logic behind Google Workspace workflows</h1><p>An indexed rebuild library connects workbook structures, recovered formulas, code, manifests, and synthetic acceptance cases so a later operator can restore one workflow at a time.</p></div><div class="visual visual-workspace-portability"><div class="visual-board"><p class="visual-label">Rebuild sequence</p><div class="visual-grid"><div class="visual-chip"><b>Sheet</b><span>restore formula anchors</span></div><div class="visual-chip"><b>Script</b><span>configure and test</span></div><div class="visual-chip"><b>Review</b><span>approve live use</span></div></div><p class="visual-note">Each module has its own setup and synthetic acceptance case.</p></div></div></section></div>
+<section class="case-stats" aria-label="Case study evidence"><dl class="wrap" style="--proof-count: 3"><div><dt>Workbook inventory</dt><dd>18 workbooks, 151 tabs<p>Inventory includes editable exports and supplementary rebuild workbooks.</p></dd></div><div><dt>Formula catalog</dt><dd>12,511 entries<p>Recovered formula cells are indexed separately from workbook files.</p></dd></div><div><dt>Recovery packages</dt><dd>17 modules, 17 bundles<p>The two totals describe module and bundle inventories. The crosswalk provides the actual relationships.</p></dd></div></dl></section>
+<div class="case-layout wrap"><aside class="case-toc" aria-label="Case study contents">
+  <p class="eyebrow">On this page</p><nav aria-label="Case study navigation"><a href="#problem">The problem</a><a href="#decisions">Design decisions</a><a href="#example">Worked example</a><a href="#result">What was verified</a></nav>
+  <p class="eyebrow">Tools &amp; methods</p><ul><li>Google Sheets export</li>
+<li>Formula cataloging</li>
+<li>Apps Script source recovery</li>
+<li>Manifest mapping</li>
+<li>Synthetic fixtures</li></ul>
+</aside><article class="case-body">
+  <section id="problem" aria-labelledby="problem-title"><h2 id="problem-title">The problem</h2><p>Copying a spreadsheet preserves part of its design. Google-specific formulas, bound Apps Script, standalone web applications, manifests, installed triggers, and folder or sender settings can each require separate work. An archive also loses value when an older copy and a current source look equally authoritative.</p></section>
+  <section id="decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">Design decisions</h2><ol class="case-decisions"><li><h3>Make workbook and script relationships explicit</h3><p>Map each workbook to formula anchors, expected sheet names, and the right script project. Distinguish a shared bound project from a standalone portal and show where a module uses formulas or an operator-supported procedure. Include a paste-ready form of recovered source alongside individual files.</p></li>
+<li><h3>Preserve provenance at the component level</h3><p>Record when source was saved or verified, what evidence it supports, and what still needs new-account validation. Distinguish a saved editor copy from a tested deployment. Prefer current verified material and label historical or procedural dependencies.</p></li>
+<li><h3>Build an isolated test path</h3><p>Restore workbook structure and formula anchors first. Bind the correct code only after those checks pass. Configure new resources independently, keep triggers and external delivery disabled during testing, and use synthetic inputs for the normal path and a blocked or retried case.</p></li></ol></section>
+  <section id="example" aria-labelledby="example-title"><h2 id="example-title">Worked example</h2><figure class="exhibit-card exhibit-migration" aria-labelledby="exhibit-migration-title">
+    <figcaption class="exhibit-caption">
+      <span class="exhibit-label">Synthetic migration example</span>
+      <h3 id="exhibit-migration-title">Moving a workflow to a new workspace</h3>
+      <p>The workbook, script, and approval each carry a different part of the process into the new environment.</p>
+    </figcaption>
+    <div class="exhibit-surface exhibit-migration-surface">
+      <div class="exhibit-migration-bar">
+        <span class="exhibit-label">Rebuild sequence</span>
+        <p>Start with sample records</p>
+      </div>
+      <ol class="exhibit-steps exhibit-migration-steps">
+        <li>
+          <span class="exhibit-label">Workbook</span>
+          <h4>Restore the structure</h4>
+          <p>Recreate input fields, formula ranges, and audit columns.</p>
+          <dl>
+            <div><dt>Input</dt><dd>Sample payment rows</dd></div>
+            <div><dt>Output</dt><dd>Calculated review queue</dd></div>
+          </dl>
+        </li>
+        <li>
+          <span class="exhibit-label">Script</span>
+          <h4>Test with safe inputs</h4>
+          <p>Set storage locations and test routing. Run checks before enabling delivery.</p>
+          <dl>
+            <div><dt>Input</dt><dd>Review queue</dd></div>
+            <div><dt>Output</dt><dd>Preview and exceptions</dd></div>
+          </dl>
+        </li>
+        <li class="exhibit-migration-control">
+          <span class="exhibit-label">Human control</span>
+          <h4>Approve release</h4>
+          <p>Review the preview, resolve exceptions, and authorize the first live run.</p>
+          <dl>
+            <div><dt>Input</dt><dd>Preview and exceptions</dd></div>
+            <div><dt>Output</dt><dd>Recorded approval</dd></div>
+          </dl>
+        </li>
+      </ol>
+      <p class="exhibit-migration-foot">Before the first live run, test a missing document, a duplicate, and a retry against the same record.</p>
+    </div>
+  </figure></section>
+  <section id="result" aria-labelledby="result-title"><h2 id="result-title">What was verified</h2><p>The rebuild package gives a later operator a defined setup and acceptance sequence even when a source account is unavailable. The version record identifies which settings and live runtime behaviors still need confirmation.</p></section>
+  <section aria-labelledby="evidence-title"><h2 id="evidence-title">Evidence behind the case</h2><ul class="case-evidence"><li>Archive manifest and workbook index</li>
+<li>Workbook, formula, and Apps Script crosswalk</li>
+<li>Coverage and versions record reviewed through November 30, 2026</li></ul></section>
+</article></div>
+<section class="case-next" aria-labelledby="case-next-title"><div class="wrap"><div><p class="eyebrow">Next case study</p><h2 id="case-next-title">One vendor notice, one verified record</h2></div>
+<a class="primary" href="vendor-ach.html">Read next case</a></div></section>
+</main>
+<footer class="footer"><div class="wrap"><h2>Christian Joudon</h2>
+  <p>Vacation-rental operations, workflow automation, and technical writing.</p>
+  <a class="plain-link" href="#top">Back to top</a>
+</div></footer>
+</body>
+</html>

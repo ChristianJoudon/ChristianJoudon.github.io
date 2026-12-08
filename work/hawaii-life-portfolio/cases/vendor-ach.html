@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A Google Workspace workflow assembles ACH payment notices from batches of accounting documents and records when each notice is ready, held, or confirmed.">
+<meta name="theme-color" content="#f8f8f2">
+<title>One vendor notice, one verified record | Christian Joudon</title>
+<link rel="stylesheet" href="../assets/portfolio.css">
+<link rel="stylesheet" href="../assets/exhibits.css">
+
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap">
+  <a class="identity" href="../../../index.html"><span class="identity-mark" aria-hidden="true">CJ</span><span>Christian Joudon</span></a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="../index.html#case-studies">Case studies</a><a href="../index.html#groups">Project groups</a><a href="../projects.html">Project index</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap"><a class="case-back" href="../index.html#case-studies">All case studies</a>
+<section class="case-hero" aria-labelledby="case-title"><div><p class="eyebrow">Accounts payable automation</p>
+<h1 class="display" id="case-title">One vendor notice, one verified record</h1><p>A Google Workspace workflow assembles ACH payment notices from batches of accounting documents and records when each notice is ready, held, or confirmed.</p></div><div class="visual visual-vendor-ach"><div class="visual-board"><p class="visual-label">Synthetic batch view</p><div class="visual-grid"><div class="visual-chip"><b>3</b><span>source attachments</span></div><div class="visual-chip"><b>2</b><span>payments</span></div><div class="visual-chip"><b>1</b><span>vendor notice</span></div></div><div class="visual-content"><p><span>Payment and evidence</span><strong>MATCHED</strong></p><p><span>Delivery record</span><strong>REQUIRED</strong></p></div></div></div></section></div>
+<section class="case-stats" aria-label="Case study evidence"><dl class="wrap" style="--proof-count: 2"><div><dt>Send cap</dt><dd>20 notices<p>The documented one-click route stops before sending when the proposed batch exceeds the cap.</p></dd></div><div><dt>Synthetic acceptance</dt><dd>3 attachments, 2 payments<p>A matched voucher and commission report count once alongside a separate reimbursement voucher.</p></dd></div></dl></section>
+<div class="case-layout wrap"><aside class="case-toc" aria-label="Case study contents">
+  <p class="eyebrow">On this page</p><nav aria-label="Case study navigation"><a href="#problem">The problem</a><a href="#decisions">Design decisions</a><a href="#result">What was verified</a></nav>
+  <p class="eyebrow">Tools &amp; methods</p><ul><li>Google Sheets</li>
+<li>Apps Script</li>
+<li>Gmail</li>
+<li>Drive</li>
+<li>PDF processing</li>
+<li>Delivery audit</li></ul>
+</aside><article class="case-body">
+  <section id="problem" aria-labelledby="problem-title"><h2 id="problem-title">The problem</h2><p>A payment batch can contain a voucher, its commission report, and distinct reimbursement vouchers for the same person. Counting each document as a separate payment would overstate the total. A shared mailbox or a lookalike vendor name can also create a recipient mismatch. During delivery, a timeout can leave the team unsure whether a notice is already on its way.</p></section>
+  <section id="decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">Design decisions</h2><ol class="case-decisions"><li><h3>Group by verified payee</h3><p>Match vendor names and approved aliases to a current register. Combine that person&#x27;s distinct vouchers and reports in one notice. Attach the corresponding voucher and report together while counting the payment only once. Exclude only proven exact duplicates and keep underlying purchase invoices outside the notice.</p></li>
+<li><h3>Put ambiguous items in review</h3><p>Validate recipients, amounts, and attachments before delivery. An incomplete or inconsistent record stays in review with the reason visible. A single operator request can start processing a complete batch and the queue records the state for each payee.</p></li>
+<li><h3>Retain delivery evidence</h3><p>Write an intent and preserve available message evidence. A stored or uncertain attempt must be reconciled before another send. Keep source-file retention and the delivery audit as separate completion checks.</p></li></ol></section>
+
+  <section id="result" aria-labelledby="result-title"><h2 id="result-title">What was verified</h2><p>The saved November 30 source confirms the deployed parsing layout and guides operators through both batch input routes. The verification record distinguishes the deployed baseline from the optional contact adapter, which has test evidence and awaits verification in a subsequent live batch.</p></section>
+  <section aria-labelledby="evidence-title"><h2 id="evidence-title">Evidence behind the case</h2><ul class="case-evidence"><li>Vendor ACH Notices Human Walkthrough, November 30, 2026</li>
+<li>Saved controller and verified parsing source</li>
+<li>Synthetic voucher, commission, and reimbursement acceptance case</li></ul></section>
+</article></div>
+<section class="case-next" aria-labelledby="case-next-title"><div class="wrap"><div><p class="eyebrow">Next case study</p><h2 id="case-next-title">A certificate intake system that protects current coverage</h2></div>
+<a class="primary" href="insurance-operations.html">Read next case</a></div></section>
+</main>
+<footer class="footer"><div class="wrap"><h2>Christian Joudon</h2>
+  <p>Vacation-rental operations, workflow automation, and technical writing.</p>
+  <a class="plain-link" href="#top">Back to top</a>
+</div></footer>
+</body>
+</html>
