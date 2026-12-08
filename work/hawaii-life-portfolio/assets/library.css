@@ -16,16 +16,15 @@
 .work-library .top { min-height: 3.8rem; }
 .work-library .footer { margin-top: clamp(2.6rem, 6vw, 5rem); }
 
-.library-hero, .library-heading {
+.library-heading {
   padding: clamp(2.3rem, 6vw, 5rem) 0 clamp(1.65rem, 4vw, 3rem);
 }
-.library-hero h1, .library-heading h1 {
+.library-heading h1 {
   font: 400 clamp(2.55rem, 6.8vw, 6rem)/1.02 var(--serif);
   letter-spacing: -.055em;
   max-width: 22ch;
 }
-.library-hero em { font-weight: 400; color: var(--library-accent); }
-.library-hero p, .library-heading > p {
+.library-heading > p {
   color: var(--muted);
   max-width: 58ch;
   margin-top: .75rem;
