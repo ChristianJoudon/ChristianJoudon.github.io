@@ -1,11 +1,30 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reservations writing sample · Christian Joudon</title><meta name="description" content="An illustrated public sample based on the structure of the December reservations walkthrough."><meta name="theme-color" content="#f5f5ef">
-<link rel="icon" href="../../../favicon.ico"><link rel="stylesheet" href="../assets/hub.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="page-bar"><div class="wrap top"><a class="identity" href="../../../index.html">Christian Joudon</a><nav aria-label="Portfolio"><a href="../index.html#groups">Project groups</a><a href="../projects.html">Project index</a><a href="../index.html#case-studies">Case studies</a></nav></div></header>
+<link rel="icon" href="../../../favicon.ico"><link rel="stylesheet" href="../assets/hub.css">
+<link rel="stylesheet" href="../assets/experience.css">
+<script defer src="../assets/experience.js"></script>
+</head>
+<body><a class="skip" href="#content">Skip to content</a><header class="page-bar"><div class="wrap top">
+  <a class="identity" href="../../../index.html"><b>Christian</b> Joudon</a>
+  <nav aria-label="Portfolio">
+    <a href="../index.html#groups">Project groups</a>
+    <a href="../projects.html">Project index</a>
+    <a href="../index.html#case-studies">Case studies</a>
+  </nav>
+</div></header>
 <main id="content" class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Hawaiʻi Life portfolio</a> <span aria-hidden="true">/</span> Reservations writing sample</nav>
 <section class="section-hero theme-tide"><p class="eyebrow">Technical writing sample</p><h1>From reservation inbox to evidence</h1>
 <p>A fictional reservation change demonstrates how the December walkthrough puts the action, expected result and decision next to each other.</p><div class="actions"><a class="button line" href="reservations-example.md" download>Download the example</a><a class="under" href="../groups/reservations.html#reservations-walkthrough">View the reservations project</a></div></section>
+<section class="demo" data-reservation-demo hidden aria-labelledby="dates-demo-title">
+  <div class="demo-intro"><h2 id="dates-demo-title">Try the date-change decision</h2><p>The guest requests May 20–24. Choose the dates shown on the fictional booking.</p></div>
+  <fieldset><legend>Saved dates</legend><div class="choices">
+    <label class="choice"><input type="radio" name="saved-dates" value="original" checked data-result="Prepare the change" data-detail="The original stay is still saved. Continue reviewing the requested dates before preparing the update."><span>May 18–22 · original</span></label>
+    <label class="choice"><input type="radio" name="saved-dates" value="revised" data-result="Record the saved change" data-detail="The saved booking already matches the request. Record that evidence and continue the remaining review."><span>May 20–24 · revised</span></label>
+    <label class="choice"><input type="radio" name="saved-dates" value="conflict" data-result="Hold for review" data-detail="The saved dates differ from both known stays. Flag the mismatch and leave the change pending review."><span>May 21–25 · conflict</span></label>
+  </div></fieldset>
+  <div class="demo-result" data-result-panel role="status" aria-atomic="true"><strong>Prepare the change</strong><p>The original stay is still saved. Continue reviewing the requested dates before preparing the update.</p></div>
+</section>
 <div class="sample-layout"><aside class="sample-context"><p class="eyebrow">Fictional example</p><h2>Reservation change</h2><dl><div><dt>Booking reference</dt><dd>EX-1047</dd></div><div><dt>Original dates</dt><dd>May 18–22</dd></div><div><dt>Requested dates</dt><dd>May 20–24</dd></div></dl>
 <p>Dates and booking reference are invented for this exhibit.</p></aside><div class="step-stack"><article class="example-step"><h3>1. Match the request</h3><dl><div><dt>Do</dt><dd>Use the booking reference from the inbox to find the saved record. Compare the booking reference and the original stay dates with the example below.</dd></div>
 <div><dt>You should see</dt><dd>Exactly one booking with the matching reference and original stay dates.</dd></div><div><dt>If / then</dt><dd>If two records appear or the dates differ, flag the mismatch and stop before preparing a change.</dd></div></dl></article>

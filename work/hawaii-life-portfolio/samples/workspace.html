@@ -1,10 +1,31 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workspace code and formula sample · Christian Joudon</title><meta name="description" content="Illustrative JavaScript, formula and synthetic data for a reconciliation workflow."><meta name="theme-color" content="#f5f5ef">
-<link rel="icon" href="../../../favicon.ico"><link rel="stylesheet" href="../assets/hub.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="page-bar"><div class="wrap top"><a class="identity" href="../../../index.html">Christian Joudon</a><nav aria-label="Portfolio"><a href="../index.html#groups">Project groups</a><a href="../projects.html">Project index</a><a href="../index.html#case-studies">Case studies</a></nav></div></header>
+<link rel="icon" href="../../../favicon.ico"><link rel="stylesheet" href="../assets/hub.css">
+<link rel="stylesheet" href="../assets/experience.css">
+<script defer src="sample-reconciliation.js"></script>
+<script defer src="../assets/experience.js"></script>
+</head>
+<body><a class="skip" href="#content">Skip to content</a><header class="page-bar"><div class="wrap top">
+  <a class="identity" href="../../../index.html"><b>Christian</b> Joudon</a>
+  <nav aria-label="Portfolio">
+    <a href="../index.html#groups">Project groups</a>
+    <a href="../projects.html">Project index</a>
+    <a href="../index.html#case-studies">Case studies</a>
+  </nav>
+</div></header>
 <main id="content" class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Hawaiʻi Life portfolio</a> <span aria-hidden="true">/</span> Workspace sample</nav><section class="section-hero theme-jade"><p class="eyebrow">Code &amp; spreadsheet sample</p><h1>One record, one matching result</h1>
 <p>A small fictional reference shows the separation between spreadsheet display and an isolated validation rule.</p><div class="actions"><a class="button line" href="sample-reconciliation.js" download>Download sample JavaScript</a><a class="button line" href="sample-evidence.csv" download>Download fictional data</a></div></section>
+<section class="demo" data-reconciliation-demo hidden aria-labelledby="reconcile-demo-title">
+  <div class="demo-intro"><h2 id="reconcile-demo-title">Try the reconciliation check</h2><p>Compare the two amounts in cents, then try a reference that appears twice.</p></div>
+  <form class="reconciliation-form">
+    <label>Sample reference<select name="reference"><option value="EX-1047">EX-1047 · one record</option><option value="EX-1052">EX-1052 · two records</option></select></label>
+    <label>Expected cents<input type="number" name="expected" value="12500" step="1" required></label>
+    <label>Observed cents<input type="number" name="observed" value="12500" step="1" required></label>
+    <button class="button dark" type="submit">Check evidence</button>
+  </form>
+  <div class="demo-result" data-result-panel role="status" aria-atomic="true"><strong>Matched</strong><p>One reference and two equal amounts.</p></div>
+</section>
 <div class="two-up sample-code"><article class="case-card"><h2>Spreadsheet formula</h2><p>For the four populated sample rows, columns A, B and C contain the reference, expected amount and observed amount. D displays the result.</p><pre><code>=IF(COUNTIF($A$2:$A$5,A2)&lt;&gt;1,&quot;Review ID&quot;,IF(B2=C2,&quot;Matched&quot;,&quot;Review amount&quot;))</code></pre></article>
 <article class="case-card"><h2>Expected outcomes</h2><p>Two references match. The repeated reference remains in review, even when the amounts on one row agree.</p>
 <table><thead><tr><th scope="col">Sample reference</th><th scope="col">Expected outcome</th></tr></thead><tbody><tr><td>EX-1047</td><td>Matched</td></tr><tr><td>EX-1052</td><td>Review ID</td></tr><tr><td>EX-1076</td><td>Matched</td></tr></tbody></table></article></div>
