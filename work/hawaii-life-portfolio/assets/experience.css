@@ -177,6 +177,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 [data-card] li { border-color: var(--line); }
 .group-grid, .case-grid { gap: 1rem; }
 .group-card, .case-card { padding: clamp(1rem, 2vw, 1.47rem); }
+.document-library-card ul { list-style: none; padding: 0; margin-top: .72rem; }
+.document-library-card li + li { border-top: 1px solid var(--line); }
+.document-library-card a {
+  display: block;
+  padding: .48rem 0;
+  font: 650 .94rem/1.4 var(--sans);
+  text-decoration-thickness: 1px;
+}
+.document-library-card a:hover { text-decoration-thickness: 2px; }
 [data-card]:active { box-shadow: 0 2px 4px #16233b25; border-color: #879cae; }
 
 .group-nav, .case-toc { border-color: var(--line); }

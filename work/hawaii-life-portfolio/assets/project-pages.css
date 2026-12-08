@@ -63,6 +63,15 @@
   border-radius: .28rem;
   background: #edf1f4;
 }
+.presentation-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  padding: .7rem clamp(.8rem, 2.5vw, 1.35rem);
+}
+.presentation-download h3 { color: var(--navy); font: inherit; font-weight: 700; }
 .file-picker {
   display: flex;
   flex-wrap: wrap;
