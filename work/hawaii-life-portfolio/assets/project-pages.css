@@ -11,10 +11,57 @@
 }
 .project-heading > p:not(.eyebrow) { color: var(--muted); max-width: 66ch; }
 .project-heading .historical-note { margin-top: .66rem; color: #6e4229; font-weight: 700; }
-.artifact-reader { margin-top: clamp(1.55rem, 4.8vw, 3.45rem); }
-.artifact-reader > h2, .project-example h2 {
+.artifact-reader, .full-documents { margin-top: clamp(1.55rem, 4.8vw, 3.45rem); }
+.artifact-reader > h2, .full-documents > h2, .project-example h2 {
   font: 400 clamp(1.6rem, 3.35vw, 2.7rem)/1.1 var(--serif);
   letter-spacing: -.032em;
+}
+.document-reader {
+  margin: .75rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--surface);
+}
+.document-reader > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+  min-height: 3.65rem;
+  padding: .7rem clamp(.8rem, 2.5vw, 1.35rem);
+  border-radius: .5rem;
+  color: var(--navy);
+  cursor: pointer;
+  list-style: none;
+}
+.document-reader > summary::-webkit-details-marker { display: none; }
+.document-reader > summary:hover, .document-reader[open] > summary { background: #edf1f4; }
+.document-reader > summary:focus-visible {
+  outline: 3px solid #35765c;
+  outline-offset: 2px;
+}
+.document-title strong { display: block; }
+.document-title small { display: block; color: var(--muted); }
+.document-toggle { display: inline-flex; align-items: center; gap: .5rem; flex-shrink: 0; font-weight: 700; }
+.document-toggle::after {
+  content: "";
+  width: .48rem;
+  height: .48rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-.09rem) rotate(45deg);
+}
+.document-reader[open] .document-toggle::after { transform: translateY(.09rem) rotate(225deg); }
+.document-body { padding: clamp(.65rem, 2.2vw, 1.15rem); border-top: 1px solid var(--line); }
+.document-body .actions { margin: 0; gap: .5rem; }
+.document-body iframe {
+  display: block;
+  width: 100%;
+  height: clamp(27rem, 78vh, 62rem);
+  margin-top: .75rem;
+  border: 1px solid var(--line);
+  border-radius: .28rem;
+  background: #edf1f4;
 }
 .file-picker {
   display: flex;
@@ -136,4 +183,5 @@
   .page-preview img { max-height: none; }
   .project-neighbors { grid-template-columns: 1fr; }
   .file-picker p { flex-basis: 100%; margin-inline-start: 0; }
+  .document-toggle { font-size: .85rem; }
 }

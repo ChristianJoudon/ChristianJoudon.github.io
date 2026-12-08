@@ -22,3 +22,19 @@ if (picker) {
   selectPage(0);
   picker.hidden = false;
 }
+
+for (const documentReader of document.querySelectorAll('[data-pdf-reader]')) {
+  function mountPdf() {
+    if (!documentReader.open || documentReader.querySelector('iframe')) return;
+    if (navigator.pdfViewerEnabled === false) return;
+
+    const openLink = documentReader.querySelector('[data-open-pdf]');
+    const frame = document.createElement('iframe');
+    frame.title = documentReader.querySelector('.document-title strong').textContent;
+    frame.src = openLink.href;
+    documentReader.querySelector('.document-body').append(frame);
+  }
+
+  documentReader.addEventListener('toggle', mountPdf);
+  mountPdf();
+}
